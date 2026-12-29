@@ -15,7 +15,7 @@ reg[1:0] state = idle;
 integer rindex;
 reg [9:0] rxdata=0;
 
-// Baud Generation logic begins
+// Baud Gen logic begins
 
 parameter clk_freq = 100_000;
 parameter baud = 9600;
@@ -51,6 +51,8 @@ integer rcount;
 
 always @(posedge clk)begin
     case(state)
+
+        // idle
         idle:begin 
                 rindex<=0;
                 rcount<=0;
@@ -64,7 +66,7 @@ always @(posedge clk)begin
 
         end
         
-
+        // rec
         rec:begin 
             if(rcount==waitcount/2-1)begin 
                 rxdata<={rx,rxdata[9:1]};
@@ -76,7 +78,7 @@ always @(posedge clk)begin
                 state<=rec;
             end
         end
-
+        // check
         check:begin 
             
             if(rindex < 9)begin
@@ -92,7 +94,7 @@ always @(posedge clk)begin
             end    
 
         end
-
+        // receiver reset
         default:state<=idle;
     endcase
 
