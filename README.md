@@ -77,6 +77,8 @@ The design was verified using Vivado simulations.
 
 ### Loopback Test
 
+![tb_waveform](<sim_images/loopback_test.png>)
+
 The transmitter output was directly connected to the receiver input.
 
 Multiple data bytes were transmitted successfully:
